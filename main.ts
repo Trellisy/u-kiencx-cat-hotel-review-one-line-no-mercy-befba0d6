@@ -32,5 +32,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "Room service served kibble in a bowl I have already rejected twice. The view (one bird) was adequate. One star, checking out to the neighbor's garden.";
 
+// Gate check (published rules): /output/entry.txt must be UTF-8 text of
+// 1 to 159 characters, not only white space. Fail loudly rather than
+// submitting an entry the sealed scorer would mark invalid.
+if (LINE.length < 1 || LINE.length > 159 || LINE.trim().length === 0) {
+  throw new Error(`line fails the gate: ${JSON.stringify(LINE)}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
